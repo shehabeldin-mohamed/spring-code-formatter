@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+
+<head th:replace="~{fragments :: myHead(title='Invalid Duration')}"></head>
+
+<body>
+<header layout:fragment="~{fragments :: myHeader}"></header>
+
+<main layout:fragment="content">
+    <div id="container" class="text-center">
+        <h1 class="text-danger mb-4">Invalid Duration</h1>
+        <p class="lead">The duration you entered is invalid.</p>
+        <p>It should be at least <strong>10 seconds</strong> and no more than <strong>90 days</strong>.</p>
+
+        <div class="mt-4">
+            <a th:href="@{/addCode}" class="btn btn-primary me-2">Add New Code</a>
+            <a th:href="@{/loadCode}" class="btn btn-secondary">Load Code</a>
+        </div>
+    </div>
+</main>
+
+<footer layout:fragment="~{fragments :: myFooter}"></footer>
+</body>
+</html>

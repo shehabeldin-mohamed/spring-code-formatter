@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+
+<head th:replace="~{fragments :: myHead(title='View Code')}"></head>
+
+<body>
+<header layout:fragment="~{fragments :: myHeader}"></header>
+
+<main layout:fragment="content">
+  <div id="container" style="max-width: 1200px; margin: 0 auto; padding: 20px;">
+    <h1>Formatted Code</h1>
+
+    <div th:if="${code}" style="display: flex; gap: 30px; margin-top: 20px;">
+      <!-- Original Code Box -->
+      <div style="flex: 1; background: white; border: 1px solid #ddd; border-radius: 4px; padding: 15px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+        <h3 style="margin-top: 0;">Original</h3>
+        <pre style="margin: 0; padding: 10px; background: #f8f9fa; border-radius: 3px; overflow: auto; white-space: pre-wrap;"
+             th:text="${code.originalCode}"></pre>
+      </div>
+
+      <!-- Formatted Code Box -->
+      <div style="flex: 1; background: white; border: 1px solid #ddd; border-radius: 4px; padding: 15px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+        <h3 style="margin-top: 0;">Formatted</h3>
+        <pre style="margin: 0; padding: 10px; background: #f8f9fa; border-radius: 3px; overflow: auto; white-space: pre-wrap;"
+             th:text="${code.formattedCode}"></pre>
+      </div>
+    </div>
+
+    <div style="margin-top: 30px;">
+      <p><strong>Stored ID:</strong> <span th:text="${code.id}"></span></p>
+      <p><strong>Stored at:</strong> <span th:text="${code.creationTime}"></span></p>
+    </div>
+
+    <p style="margin-top: 20px;">
+      <a th:href="@{/loadCode}" style="color: #0d6efd; text-decoration: underline;">Already have a code? Load it here</a>
+    </p>
+  </div>
+</main>
+
+<footer layout:fragment="~{fragments :: myFooter}"></footer>
+</body>
+</html>

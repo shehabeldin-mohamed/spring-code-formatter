@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+
+<head th:replace="~{fragments :: myHead(title='Load Code')}"></head>
+
+<body>
+<header layout:fragment="~{fragments :: myHeader}"></header>
+
+<main layout:fragment="content">
+    <div id="container" class="text-center">
+        <h1 class="mb-4">Load Formatted Code</h1>
+        <form th:action="@{/view}" method="get" class="mx-auto" style="max-width: 400px;">
+            <div class="form-group mb-3">
+                <label for="id" class="form-label">Enter Id:</label>
+                <input type="text" name="id" id="id" required class="form-control">
+            </div>
+            <button type="submit" class="btn btn-success">Load Code</button>
+        </form>
+    </div>
+</main>
+
+<footer layout:fragment="~{fragments :: myFooter}"></footer>
+</body>
+</html>

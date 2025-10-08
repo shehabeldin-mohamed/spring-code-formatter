@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+
+<head th:replace="~{fragments :: myHead(title='Expired Code')}"></head>
+
+<body>
+<header layout:fragment="~{fragments :: myHeader}"></header>
+
+<main layout:fragment="content">
+    <div id="container" class="text-center">
+        <h1 class="text-warning mb-4">Code Expired or Not Found</h1>
+        <p class="lead">The code you’re looking for either doesn’t exist or has expired.</p>
+        <p>Please make sure the ID is correct, or try submitting your code again.</p>
+
+        <div class="mt-4">
+            <a th:href="@{/addCode}" class="btn btn-primary me-2">Add New Code</a>
+            <a th:href="@{/loadCode}" class="btn btn-secondary">Load Code</a>
+        </div>
+    </div>
+</main>
+
+<footer layout:fragment="~{fragments :: myFooter}"></footer>
+</body>
+</html>

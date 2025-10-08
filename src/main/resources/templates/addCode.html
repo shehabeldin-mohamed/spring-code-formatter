@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head th:replace="~{fragments :: myHead(title='addCode')}"></head>
+
+<body>
+<header layout:fragment="~{fragments :: myHeader}"></header>
+
+<main layout:fragment="content" class="d-flex justify-content-center">
+    <div id="container">
+        <h1>Submit Code for Formatting</h1>
+
+        <form th:action="@{/addCode}" method="post">
+            <div class="mb-3">
+                <label for="id">ID:</label>
+                <input type="text" id="id" name="id" required class="form-control">
+            </div>
+
+            <div class="mb-3">
+                <label for="originalCode">Code to format:</label>
+                <textarea id="originalCode" name="originalCode" rows="10" required class="form-control"></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label>Duration:</label>
+                <div class="row g-2">
+                    <div class="col">
+                        <label>Days</label>
+                        <input type="number" name="days" min="0" value="0" class="form-control" placeholder="Days">
+                    </div>
+                    <div class="col">
+                        <label>Hours</label>
+                        <input type="number" name="hours" min="0" max="23" value="0" class="form-control" placeholder="Hours">
+                    </div>
+                    <div class="col">
+                        <label>Minutes</label>
+                        <input type="number" name="minutes" min="0" max="59" value="0" class="form-control" placeholder="Minutes">
+                    </div>
+                    <div class="col">
+                        <label>Seconds</label>
+                        <input type="number" name="seconds" min="0" max="59" value="10" class="form-control" placeholder="Seconds">
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Format & Save</button>
+        </form>
+
+        <p class="mt-4">
+            <a th:href="@{/loadCode}" class="link-light text-decoration-underline">Already have a code? Load it here</a>
+        </p>
+    </div>
+</main>
+
+<footer layout:fragment="~{fragments :: myFooter}"></footer>
+</body>
+</html>
