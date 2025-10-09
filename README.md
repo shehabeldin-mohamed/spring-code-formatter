@@ -33,12 +33,36 @@ It provides a simple **Thymeleaf-based web interface** where users can paste Jav
 ---
 
 ## How It Works
+1. Clone the repository
+git clone https://github.com/shehabeldin-mohamed/CodeFormatter.git
+cd CodeFormatter
 
-1. Open (`http://localhost:8080/CodeFormatter/addCode`).
-2. Paste your Java code into the input area.
-3. Choose the time to store the formatted code in-memory between 10 seconds and 90 days with a unique ID.
-4. You can later load your saved snippet (before expiration) by clicking on Load code at the bottom and typing your ID
-5. If the code has expired or the ID doesn’t exist, you’ll be redirected to the appropriate template.
+2. Configure VM Options (if running manually in an IDE)
+If you run the application directly from your IDE (IntelliJ, Eclipse, or VS Code), add the following VM options to your run configuration:
+--add-exports jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED
+--add-exports jdk.compiler/com.sun.tools.javac.file=ALL-UNNAMED
+--add-exports jdk.compiler/com.sun.tools.javac.parser=ALL-UNNAMED
+--add-exports jdk.compiler/com.sun.tools.javac.tree=ALL-UNNAMED
+--add-exports jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED
+
+IntelliJ IDEA
+Go to Run → Edit Configurations…
+Select your Spring Boot main class configuration.
+Paste the VM options into the VM options field.
+Click Apply → OK.
+
+Eclipse
+Right-click the project → Run As → Run Configurations…
+Select your main class configuration.
+Under Arguments → VM arguments, paste the same lines.
+
+Click Apply → Run
+3. Click apply and save
+4. Open (`http://localhost:8080/CodeFormatter/addCode`).
+5. Paste your Java code into the input area.
+6. Choose the time to store the formatted code in-memory between 10 seconds and 90 days with a unique ID.
+7. You can later load your saved snippet (before expiration) by clicking on Load code at the bottom and typing your ID
+8. If the code has expired or the ID doesn’t exist, you’ll be redirected to the appropriate template.
 
 ---
 
