@@ -1,6 +1,6 @@
 # Overview
 
-**CodeFormatter** is a Java Spring Boot web application that lets users format, validate, and temporarily store Java source code using Google's [`google-java-format`](https://github.com/google/google-java-format) library.
+**SpringCodeFormatter** is a Java Spring Boot web application that lets users format, validate, and temporarily store Java source code using Google's [`google-java-format`](https://github.com/google/google-java-format) library.
 
 It provides a simple **Thymeleaf-based web interface** where users can paste Java code, check for syntax errors, format it, and optionally save it for a custom period (10 seconds – 90 days) — all handled in-memory using Java serialization.
 
