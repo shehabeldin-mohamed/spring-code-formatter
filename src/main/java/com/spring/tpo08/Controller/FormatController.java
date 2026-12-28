@@ -84,7 +84,7 @@ public class FormatController {
 
     @GetMapping("/invalid")
     public String invalid() {
-        return "invalidID";
+        return "invalidId";
     }
 
     @GetMapping("/invalidDuration")
